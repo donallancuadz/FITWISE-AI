@@ -82,6 +82,9 @@ def get_client():
         return None
 
 
+client = get_client()
+
+
 # SESSION STATE
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -247,7 +250,7 @@ if user_prompt:
                     response = client.models.generate_content(
                         model=st.secrets.get(
                             "GEMINI_MODEL",
-                            "gemini-2.5-flash"
+                            "gemini-3.5-flash-lite"
                         ),
                         contents=conversation,
                         config=types.GenerateContentConfig(
