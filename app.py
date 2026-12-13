@@ -69,17 +69,17 @@ section[data-testid="stSidebar"] {
 # GEMINI CLIENT
 @st.cache_resource
 def get_client():
-    api_key = st.secrets.get("GEMINI_API_KEY")
-    if not api_key:
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+
+        if not api_key:
+            return None
+
+        return genai.Client(api_key=api_key)
+
+    except Exception as e:
+        st.error(f"Gemini configuration error: {type(e).__name__}")
         return None
-    return genai.Client(api_key=api_key)
-
-
-try:
-    client = get_client()
-except Exception as error:
-    client = None
-    st.error(f"Gemini initialization error: {error}")
 
 
 # SESSION STATE
